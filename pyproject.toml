@@ -1,0 +1,25 @@
+[project]
+name = "first-course-in-linear-optimization-gamspy"
+version = "0.1.0"
+description = "GAMSPy port of the models in Jon Lee, A First Course in Linear Optimization"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = ["gamspy>=1.31", "numpy"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "ruff"]
+oracle = ["gurobipy>=14", "sympy", "pycddlib-standalone>=3,<4", "scipy", "networkx", "matplotlib", "plotly", "seaborn"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

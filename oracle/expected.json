@@ -1,0 +1,1347 @@
+{
+  "models/assignment.py": {
+    "source": "JLee.4.50.pdf, Corollary 8.11",
+    "kind": "derived",
+    "expected": {
+      "objective": 30,
+      "integral": true
+    },
+    "note": "scipy linear_sum_assignment"
+  },
+  "models/bqp.py": {
+    "source": "BQP.ipynb",
+    "kind": "executed",
+    "expected": {
+      "inequalities": {
+        "2": 4,
+        "3": 16,
+        "4": 56,
+        "5": 368
+      },
+      "class_maximum": [
+        0,
+        1,
+        3,
+        6,
+        6,
+        3
+      ],
+      "class_maximum_relaxed": [
+        -0.0,
+        1.5,
+        4.0,
+        8.5,
+        7.5,
+        5.0
+      ],
+      "quadratic_binary": 5.0,
+      "quadratic_basic_lp": 10.5,
+      "quadratic_hull_lp": 5.0
+    },
+    "note": "counts and right-hand sides from the notebook; relaxations with HiGHS, quadratic optimum by enumeration"
+  },
+  "models/branch_and_bound.py": {
+    "source": "JLee.4.50.pdf, Section 8.4",
+    "kind": "derived",
+    "expected": {
+      "example_8_24": {
+        "objective": 460
+      },
+      "example_8_33": {
+        "objective": 24.0
+      }
+    },
+    "note": "enumeration of y1; the book finds the same values 460 and 24 with cutting planes"
+  },
+  "models/circle.py": {
+    "source": "Circle.ipynb",
+    "kind": "derived",
+    "expected": {
+      "objective": 0.0,
+      "points": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.36327126400268045,
+          0.0
+        ],
+        [
+          0.30901699437494745,
+          0.9510565162951535,
+          -2.2360679774997894
+        ],
+        [
+          -0.3454915028125263,
+          0.11225699414489636,
+          1.1180339887498947
+        ],
+        [
+          -0.8090169943749473,
+          0.5877852522924731,
+          0.0
+        ],
+        [
+          -0.21352549156242115,
+          -0.2938926261462365,
+          2.2360679774997894
+        ],
+        [
+          -0.8090169943749475,
+          -0.587785252292473,
+          3.618033988749894
+        ],
+        [
+          0.2135254915624211,
+          -0.29389262614623657,
+          1.8090169943749472
+        ],
+        [
+          0.3090169943749473,
+          -0.9510565162951535,
+          3.618033988749894
+        ],
+        [
+          0.3454915028125263,
+          0.11225699414489627,
+          0.42705098312484235
+        ]
+      ]
+    },
+    "note": "points from the executed notebook, LP value from HiGHS; the notebook itself only draws the points"
+  },
+  "models/csp.py": {
+    "source": "CSP.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 1377.6538461538462,
+      "lp_values": [
+        1748.25,
+        1645.75,
+        1381.25,
+        1380.388888888889,
+        1377.6538461538462
+      ],
+      "patterns": 9,
+      "rounded_up": 1380.0,
+      "integer_objective": 1379.0
+    },
+    "note": "intermediate LP values and the integer value depend on the patterns that are generated"
+  },
+  "models/decomp.py": {
+    "source": "Decomp.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": -5.611934358015312,
+      "lp_value": -5.611934358015312,
+      "recovered": -5.611934358015312,
+      "violation": 0
+    },
+    "note": "decomposition of the notebook: -5.611934358; the number of columns is solver dependent"
+  },
+  "models/disjunctive.py": {
+    "source": "Disjunctive.ipynb",
+    "kind": "executed",
+    "expected": {
+      "d=2": {
+        "M_P": [
+          -1.0,
+          -0.5,
+          8.0
+        ],
+        "M_Q": [
+          2.0,
+          -2.0,
+          5.0,
+          1.0
+        ],
+        "minima": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "not_implied": 0
+      },
+      "d=3": {
+        "M_P": [
+          -4.0,
+          -4.0,
+          -4.0,
+          14.0
+        ],
+        "M_Q": [
+          -4.0,
+          -4.0,
+          -4.0,
+          14.0
+        ],
+        "minima": [
+          -0.5,
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          -0.5,
+          0.0,
+          0.0
+        ],
+        "not_implied": 6
+      }
+    }
+  },
+  "models/example_8_15.py": {
+    "source": "JLee.4.50.pdf, Example 8.15",
+    "kind": "derived",
+    "expected": {
+      "tight": {
+        "objective": 1.2,
+        "x": 5.0,
+        "relaxed_y_at_3.5": [
+          0.08333333333333333,
+          0.9117647058823529
+        ]
+      },
+      "loose": {
+        "objective": 1.2,
+        "x": 5.0,
+        "relaxed_y_at_3.5": [
+          0.06,
+          0.94
+        ]
+      }
+    },
+    "note": "closed form: (3.5 - 2) / M1 <= y <= 1 - (5 - 3.5) / M2"
+  },
+  "models/example_8_17.py": {
+    "source": "JLee.4.50.pdf, Examples 8.16 and 8.17",
+    "kind": "published",
+    "expected": {
+      "example_8_16": {
+        "integer": 0,
+        "relaxation": 50
+      },
+      "example_8_17": {
+        "integer": 1,
+        "relaxation": 7.5
+      }
+    },
+    "note": "stated in the examples: 0 and k (here k = 50), 1 and m/2 (here m = 15)"
+  },
+  "models/exercise_1_7.py": {
+    "source": "JLee.4.50.pdf, Exercise 1.7",
+    "kind": "executed",
+    "expected": {
+      "objective": 2.6453972525532965,
+      "dual": 2.6453972525532965,
+      "standard": 2.6453972525532965,
+      "standard_dual": 2.6453972525532965
+    },
+    "note": "optimal value of MatrixLP.ipynb; all four problems have the same value by strong duality"
+  },
+  "models/exercise_2_1.py": {
+    "source": "JLee.4.50.pdf, Exercise 2.1",
+    "kind": "derived",
+    "expected": {
+      "objective": 12.125,
+      "y": [
+        0.25,
+        0.125,
+        0.0
+      ],
+      "x": [
+        3.3750000000000013,
+        0.9999999999999982
+      ]
+    },
+    "note": "primal optimum and duals of the production problem from Production.ipynb, by strong duality"
+  },
+  "models/exercise_2_2.py": {
+    "source": "JLee.4.50.pdf, Exercise 2.2",
+    "kind": "derived",
+    "expected": {
+      "objective": 8.805794556629717,
+      "norm_inf": 0.0494259444426654
+    },
+    "note": "HiGHS with split variables for the 1-norm and the dual problem for the infinity-norm"
+  },
+  "models/exercise_2_3.py": {
+    "source": "JLee.4.50.pdf, Exercise 2.3",
+    "kind": "derived",
+    "expected": {
+      "objective": 42.0
+    },
+    "note": "HiGHS on the transportation problem without the dummy node; the data are made up"
+  },
+  "models/exercise_2_4.py": {
+    "source": "JLee.4.50.pdf, Exercise 2.4",
+    "kind": "derived",
+    "expected": {
+      "objective": 1046.0
+    },
+    "note": "HiGHS; the data are made up"
+  },
+  "models/exercise_2_5.py": {
+    "source": "JLee.4.50.pdf, Exercise 2.5",
+    "kind": "derived",
+    "expected": {
+      "objective": 37
+    },
+    "note": "longest path by networkx; the data are made up"
+  },
+  "models/exercise_2_6.py": {
+    "source": "JLee.4.50.pdf, Exercise 2.6",
+    "kind": "derived",
+    "expected": {
+      "objective": 299.0568
+    },
+    "note": "dynamic programming over the value of a dollar; the data are made up"
+  },
+  "models/exercise_3_5.py": {
+    "source": "JLee.4.50.pdf, Exercises 3.4 and 3.5",
+    "kind": "derived",
+    "expected": {
+      "points": [
+        {
+          "objective": 0.0,
+          "min": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "objective": 0.0,
+          "min": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "max": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "objective": 0.0,
+          "min": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "max": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "note": "the optimal value zero forces the variables outside the support to zero, which leaves only the extreme point"
+  },
+  "models/exercise_4_1.py": {
+    "source": "JLee.4.50.pdf, Exercise 4.1",
+    "kind": "derived",
+    "expected": {
+      "optimal": {
+        "status": "optimal",
+        "objective": -7.0,
+        "x": [
+          3.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "infeasible": {
+        "status": "infeasible"
+      },
+      "unbounded": {
+        "status": "unbounded"
+      },
+      "pivot_example": [
+        24.85,
+        24.85,
+        24.85
+      ]
+    },
+    "note": "HiGHS, and enumeration of the dual feasible bases"
+  },
+  "models/exercise_4_4.py": {
+    "source": "JLee.4.50.pdf, Exercise 4.4",
+    "kind": "derived",
+    "expected": {
+      "k=5": {
+        "pivots": 10,
+        "legal": true,
+        "reduced_costs": [
+          -1.9270509831248424,
+          -1.118033988749894,
+          -1.9270509831248421,
+          -1.118033988749894,
+          -1.927050983124842,
+          -1.1180339887498951,
+          -1.9270509831248415,
+          -1.1180339887498951,
+          -1.9270509831248424,
+          -1.1180339887498965
+        ],
+        "pivot_elements": [
+          0.30901699437494745,
+          3.236067977499789,
+          0.30901699437494756,
+          3.2360679774997885,
+          0.3090169943749475,
+          3.2360679774997907,
+          0.3090169943749473,
+          3.23606797749979,
+          0.30901699437494723,
+          3.236067977499792
+        ],
+        "objective": 0.0
+      },
+      "k=6": {
+        "pivots": 12,
+        "legal": true,
+        "reduced_costs": [
+          -2.5,
+          -0.49999999999999967,
+          -2.499999999999999,
+          -0.4999999999999998,
+          -2.5000000000000004,
+          -0.5000000000000004,
+          -2.499999999999999,
+          -0.4999999999999989,
+          -2.5,
+          -0.4999999999999992,
+          -2.500000000000001,
+          -0.5000000000000018
+        ],
+        "pivot_elements": [
+          0.5000000000000001,
+          1.9999999999999996,
+          0.5000000000000003,
+          1.9999999999999993,
+          0.5,
+          2.0000000000000004,
+          0.5000000000000003,
+          1.9999999999999984,
+          0.5000000000000002,
+          1.9999999999999991,
+          0.4999999999999994,
+          2.0000000000000027
+        ],
+        "objective": 0.0
+      },
+      "k=7": {
+        "pivots": 14,
+        "legal": true,
+        "reduced_costs": [
+          -2.870469405576201,
+          -0.3019377358048383,
+          -2.870469405576201,
+          -0.3019377358048383,
+          -2.8704694055762,
+          -0.30193773580483807,
+          -2.870469405576201,
+          -0.30193773580483896,
+          -2.870469405576201,
+          -0.30193773580483874,
+          -2.870469405576201,
+          -0.30193773580483807,
+          -2.870469405576201,
+          -0.30193773580483846
+        ],
+        "pivot_elements": [
+          0.6234898018587336,
+          1.6038754716096766,
+          0.6234898018587336,
+          1.6038754716096764,
+          0.6234898018587336,
+          1.6038754716096764,
+          0.6234898018587335,
+          1.6038754716096766,
+          0.6234898018587336,
+          1.6038754716096766,
+          0.6234898018587335,
+          1.6038754716096764,
+          0.6234898018587334,
+          1.6038754716096768
+        ],
+        "objective": 0.0
+      }
+    },
+    "note": "numpy linear algebra for the bases given in the exercise"
+  },
+  "models/exercise_4_5.py": {
+    "source": "pivot_tools.ipynb",
+    "kind": "executed",
+    "expected": {
+      "status": "optimal",
+      "objective": 0.0,
+      "decreasing": true
+    },
+    "note": "notebook functions with a symbolic perturbation; final basis [0, 2]"
+  },
+  "models/exercise_6_2.py": {
+    "source": "JLee.4.50.pdf, Exercise 6.2",
+    "kind": "derived",
+    "expected": {
+      "values": [
+        -0.0,
+        4.0,
+        8.0,
+        10.0,
+        10.9375,
+        11.5625,
+        11.875,
+        12.125,
+        12.25,
+        12.375,
+        12.375,
+        12.375
+      ],
+      "infeasible_below_zero": true
+    },
+    "note": "largest value over all dual feasible bases"
+  },
+  "models/exercise_6_6.py": {
+    "source": "JLee.4.50.pdf, Exercise 6.6",
+    "kind": "derived",
+    "expected": {
+      "objective": 24.85,
+      "cost_range": [
+        [
+          -2.0,
+          Infinity
+        ],
+        [
+          -0.5,
+          Infinity
+        ],
+        [
+          -Infinity,
+          0.25
+        ],
+        [
+          -Infinity,
+          0.5
+        ],
+        [
+          -Infinity,
+          0.33333333333333304
+        ],
+        [
+          -Infinity,
+          0.5
+        ]
+      ]
+    },
+    "note": "attributes SAObjLow and SAObjUp of gurobipy, as the exercise suggests"
+  },
+  "models/exercise_6_7.py": {
+    "source": "JLee.4.50.pdf, Exercise 6.7",
+    "kind": "derived",
+    "expected": {
+      "values": [
+        -1.0,
+        -0.5,
+        -1.0,
+        -0.25,
+        -2.0,
+        0.0
+      ],
+      "dual_solutions": [
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0
+        ]
+      ]
+    },
+    "note": "f(b) = -min(b1, b2)"
+  },
+  "models/exercise_7_6.py": {
+    "source": "SubgradProj.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": -5.611934358015312,
+      "polyak": {
+        "iterations": 60,
+        "cuts_needed": true
+      },
+      "harmonic": {
+        "iterations": 60,
+        "cuts_needed": true
+      },
+      "constant": {
+        "iterations": 60,
+        "cuts_needed": true
+      }
+    },
+    "note": "the path depends on the rays; notebook: Polyak -7.6653 with 62 cuts, Harmonic -17.9049 with 40 cuts, Constant -7.6134 with 40 cuts, first -17.9049"
+  },
+  "models/exercise_7_8.py": {
+    "source": "JLee.4.50.pdf, Exercise 7.8",
+    "kind": "derived",
+    "expected": {
+      "patterns": 29,
+      "objective": 1378.0,
+      "relaxation": 1377.6538461538462,
+      "fewest_patterns": {
+        "1378": 6.0,
+        "1379": 5.0
+      }
+    },
+    "note": "HiGHS over the enumerated patterns; 29 patterns and 1378 rolls are also stated in the book"
+  },
+  "models/exercise_7_9.py": {
+    "source": "JLee.4.50.pdf, Exercise 7.9",
+    "kind": "derived",
+    "expected": {
+      "rolls_lp": {
+        "1": 3598.5,
+        "2": 1908.25,
+        "3": 1377.6538461538462
+      }
+    },
+    "note": "HiGHS over all patterns that the machine can cut"
+  },
+  "models/exercise_8_1.py": {
+    "source": "JLee.4.50.pdf, Exercise 8.1",
+    "kind": "derived",
+    "expected": {
+      "objective": 37,
+      "critical_arcs": [
+        "design-permits",
+        "foundation-frame",
+        "frame-wiring",
+        "permits-foundation",
+        "start-design",
+        "walls-end",
+        "wiring-walls"
+      ]
+    },
+    "note": "longest path by networkx"
+  },
+  "models/exercise_8_10.py": {
+    "source": "JLee.4.50.pdf, Exercise 8.10",
+    "kind": "derived",
+    "expected": {
+      "knapsack": {
+        "objective": 43,
+        "relaxation": 43.33333333333333
+      },
+      "two_rows": {
+        "objective": 21,
+        "relaxation": 21.2
+      },
+      "three_variables": {
+        "objective": 32,
+        "relaxation": 33.599999999999994
+      }
+    },
+    "note": "enumeration of the integer points; HiGHS relaxation"
+  },
+  "models/exercise_8_11.py": {
+    "source": "pivot_tools.ipynb",
+    "kind": "executed",
+    "expected": {
+      "pure": {
+        "objective": 460.0,
+        "y": [
+          25.0,
+          -10.0
+        ],
+        "bounds": [
+          463.5,
+          460.8,
+          460.0
+        ],
+        "sources": [
+          "obj",
+          "obj"
+        ],
+        "cuts": [
+          [
+            4.0,
+            3.0,
+            70.0
+          ],
+          [
+            2.0,
+            1.0,
+            40.0
+          ]
+        ]
+      },
+      "mixed": {
+        "objective": 460.0,
+        "y": [
+          25.0,
+          -10.0
+        ],
+        "bounds": [
+          463.5,
+          463.0,
+          463.0,
+          463.0,
+          462.5793300441444,
+          462.0,
+          461.81408090585336,
+          461.0,
+          460.9598028795053,
+          460.0,
+          460.0,
+          460.0,
+          460.0
+        ],
+        "sources": [
+          "obj",
+          "0",
+          "1",
+          "0",
+          "obj",
+          "0",
+          "obj",
+          "0",
+          "obj",
+          "0",
+          "1",
+          "0"
+        ],
+        "cuts": [
+          [
+            13.0,
+            9.5,
+            231.5
+          ],
+          [
+            1.7096774193548387,
+            0.6129032258064516,
+            37.58064516129032
+          ],
+          [
+            2.686159844054581,
+            1.1734892787524367,
+            56.51851851851852
+          ],
+          [
+            1.6402659069325736,
+            1.0862298195631528,
+            30.315859449192782
+          ],
+          [
+            10.93741885224617,
+            7.9927291612568165,
+            194.34951960529733
+          ],
+          [
+            10.290123456790123,
+            7.060493827160494,
+            187.39135802469136
+          ],
+          [
+            4.833896447812985,
+            3.5324627887864124,
+            85.70870240160716
+          ],
+          [
+            15.783889980353635,
+            11.235756385068763,
+            282.83104125736736
+          ],
+          [
+            1.0451251328630786,
+            0.763745289399942,
+            18.490675427577543
+          ],
+          [
+            2.4687559354226023,
+            1.0862298195631528,
+            51.83893637226971
+          ],
+          [
+            3.4390442463467252,
+            1.8815687711157243,
+            67.7919973948793
+          ],
+          [
+            3.2483813234973327,
+            2.1770715588871044,
+            59.43881749856228
+          ]
+        ]
+      }
+    },
+    "note": "functions of the notebook in exact arithmetic with a symbolic perturbation; pivot loop in run_reference.py"
+  },
+  "models/exercise_8_12.py": {
+    "source": "JLee.4.50.pdf, Exercise 8.12",
+    "kind": "derived",
+    "expected": {
+      "objective": 460.0,
+      "y": [
+        25.0,
+        -10.0
+      ],
+      "first_cuts": {
+        "pure": [
+          4.0,
+          3.0,
+          70.0
+        ],
+        "mixed": [
+          20.5,
+          15.0,
+          365.0
+        ],
+        "strengthened": [
+          2.0,
+          1.5,
+          35.0
+        ]
+      },
+      "bounds": [
+        463.5,
+        460.8,
+        460.0
+      ]
+    },
+    "note": "exact arithmetic with the formulas of the exercise; the pure and mixed cuts are computed by pivot_tools.ipynb"
+  },
+  "models/exercise_8_3.py": {
+    "source": "JLee.4.50.pdf, Exercise 8.3",
+    "kind": "derived",
+    "expected": {
+      "largest_lhs": {
+        "S1 in S2": [
+          1.5,
+          1.5
+        ],
+        "S1 in S3": [
+          1.0,
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "S2 in S1": [
+          2.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "S2 in S3": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "S3 in S1": [
+          3.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "S3 in S2": [
+          1.5,
+          1.5
+        ]
+      },
+      "contained": {
+        "S1 in S2": false,
+        "S1 in S3": false,
+        "S2 in S1": true,
+        "S2 in S3": true,
+        "S3 in S1": false,
+        "S3 in S2": false
+      }
+    },
+    "note": "enumeration of the vertices of the three polytopes"
+  },
+  "models/exercise_8_6.py": {
+    "source": "JLee.4.50.pdf, Exercise 8.6 d",
+    "kind": "derived",
+    "expected": {
+      "M_P": [
+        -4.0,
+        -4.0,
+        -4.0,
+        14.0,
+        -9.0,
+        -9.0,
+        9.0,
+        -9.0,
+        9.0,
+        9.0
+      ],
+      "M_Q": [
+        -4.0,
+        -4.0,
+        -4.0,
+        14.0,
+        -9.0,
+        -9.0,
+        9.0,
+        -9.0,
+        9.0,
+        9.0
+      ],
+      "minima": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "not_implied": 0
+    },
+    "note": "M from the vertices of the other polytope, minima with cddlib"
+  },
+  "models/konig.py": {
+    "source": "JLee.4.50.pdf, Corollary 8.12",
+    "kind": "derived",
+    "expected": {
+      "matching": 5,
+      "cover": 5
+    },
+    "note": "networkx maximum matching"
+  },
+  "models/matrix_lp.py": {
+    "source": "MatrixLP.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 2.6453972525532965,
+      "x": [
+        0.2689092149208773,
+        0.008002507105820155,
+        1.3951666879374447,
+        0.0,
+        0.49622917603709127,
+        0.0,
+        0.0
+      ],
+      "w": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -4.7347815484528,
+        0.0,
+        -4.391999217733309,
+        0.0,
+        0.0
+      ],
+      "y": [
+        -0.4424435520871604,
+        -0.7261152042104297
+      ],
+      "v": [
+        -0.8195958752643424,
+        -0.6668347475236671,
+        -0.04578936120973831,
+        0.1904470154845081
+      ]
+    }
+  },
+  "models/mixed_gomory_example_1.py": {
+    "source": "mixed_gomory_example_1.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 24.0,
+      "y": [
+        4.5,
+        2.0
+      ],
+      "solutions": [
+        [
+          4.538461538461538,
+          2.076923076923077
+        ],
+        [
+          3.8950617283950617,
+          2.8641975308641974
+        ],
+        [
+          4.5,
+          2.0
+        ]
+      ],
+      "cuts": [
+        [
+          0.7692307692307693,
+          0.5384615384615384,
+          4.538461538461538
+        ],
+        [
+          0.0,
+          0.13580246913580246,
+          0.2716049382716049
+        ]
+      ]
+    }
+  },
+  "models/multi_commodity_flow_1.py": {
+    "source": "Multi-commodityFlow.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 25.0,
+      "flow": {
+        "1-2": 5.0,
+        "1-3": 7.0,
+        "2-4": 5.0,
+        "2-5": 6.0,
+        "3-5": 5.0,
+        "4-5": 0.0,
+        "4-6": 5.0,
+        "5-6": 2.0
+      }
+    }
+  },
+  "models/multi_commodity_flow_2.py": {
+    "source": "Multi-commodityFlow.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 8.0,
+      "largest_flow": 0.5,
+      "integer_infeasible": true
+    },
+    "note": "Example = 2; the book gives cost 8 and flows of 0 and 1/2"
+  },
+  "models/piecewise_linear.py": {
+    "source": "JLee.4.50.pdf, Section 8.2.3 and Exercise 8.5",
+    "kind": "derived",
+    "expected": {
+      "objective": -0.08259035299529094,
+      "original_mip": [
+        -0.08259035299529094,
+        1.417409647004709
+      ],
+      "alternative_mip": [
+        -0.08259035299529094,
+        1.417409647004709
+      ],
+      "alternative_rmip": [
+        -0.08259035299529094,
+        1.417409647004709
+      ]
+    },
+    "note": "minimum over the breakpoints and x = 1, 6 of every interval; the alternative relaxation is tight"
+  },
+  "models/pivot_example.py": {
+    "source": "pivot_example.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 24.85,
+      "bases": [
+        [
+          0,
+          1,
+          3,
+          5
+        ],
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          5,
+          3,
+          4
+        ]
+      ],
+      "objectives": [
+        28.35,
+        27.3,
+        26.5,
+        24.85
+      ],
+      "x": [
+        0.0,
+        0.0,
+        7.0,
+        9.0,
+        6.0,
+        3.3
+      ],
+      "y": [
+        -2.0,
+        0.0,
+        4.0,
+        4.5
+      ],
+      "reduced_costs": [
+        2.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "models/production.py": {
+    "source": "Production.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 12.125,
+      "x": [
+        3.3750000000000013,
+        0.9999999999999982
+      ],
+      "dual_slack": [
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.25,
+        0.125,
+        0.0
+      ],
+      "slack": [
+        0.0,
+        0.0,
+        1.0000000000000018
+      ],
+      "rhs_range": [
+        [
+          -1.0000000000000036,
+          1.0
+        ],
+        [
+          -1.0,
+          0.5
+        ],
+        [
+          -1.0,
+          Infinity
+        ]
+      ],
+      "cost_range": [
+        [
+          -0.3333333333333335,
+          0.20000000000000018
+        ],
+        [
+          -0.125,
+          0.25
+        ]
+      ]
+    }
+  },
+  "models/pure_gomory_example_1.py": {
+    "source": "pure_gomory_example_1.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 460.0,
+      "y": [
+        25.0,
+        -10.0
+      ],
+      "bounds": [
+        463.5,
+        460.8,
+        460.0
+      ],
+      "solutions": [
+        [
+          25.5,
+          -10.5
+        ],
+        [
+          26.2,
+          -11.6
+        ],
+        [
+          25.0,
+          -10.0
+        ]
+      ],
+      "cuts": [
+        [
+          4.0,
+          3.0,
+          70.0
+        ],
+        [
+          5.0,
+          3.0,
+          96.0
+        ],
+        [
+          3.0,
+          2.0,
+          55.0
+        ]
+      ]
+    }
+  },
+  "models/pure_gomory_example_2.py": {
+    "source": "pure_gomory_example_2.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 0.0,
+      "y": [
+        0.0,
+        0.0
+      ],
+      "solutions": [
+        [
+          0.5,
+          3.0
+        ],
+        [
+          0.5454545454545454,
+          2.727272727272727
+        ],
+        [
+          0.6,
+          2.4
+        ],
+        [
+          0.6666666666666666,
+          2.0
+        ],
+        [
+          0.75,
+          1.5
+        ],
+        [
+          0.8571428571428571,
+          0.8571428571428571
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "rounds": {
+        "1": 2,
+        "2": 4,
+        "3": 6
+      }
+    },
+    "note": "the notebook states that 2k rounds are needed"
+  },
+  "models/staffing.py": {
+    "source": "JLee.4.50.pdf, Section 8.1.1",
+    "kind": "derived",
+    "expected": {
+      "objective": 678.0,
+      "integral": true
+    },
+    "note": "HiGHS integer program"
+  },
+  "models/subgrad_proj.py": {
+    "source": "SubgradProj.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": -1.7323125049050727,
+      "first_v": -1.8132183136520157,
+      "best_v_target_-0.02": -1.7669614588974645,
+      "best_v_target_+0.00": -1.7366671772997193,
+      "best_v_target_+0.10": -1.732365503388948
+    },
+    "note": "the iterates coincide with those of the notebook although the subproblems have different solvers"
+  },
+  "models/subgrad_proj_figure_7_4.py": {
+    "source": "SubgradProj.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": -5.611934358015312,
+      "lower_bounds": true,
+      "polyak_closer": true
+    },
+    "note": "the starting point is not unique, so the paths differ; best bounds of the notebook: {'Harmonic': -7.175003915710623, 'Polyak': -6.615036564767173}"
+  },
+  "models/subgrad_proj_figure_7_5.py": {
+    "source": "SubgradProj.ipynb",
+    "kind": "executed",
+    "expected": {
+      "objective": 0.16740000000000016,
+      "harmonic": {
+        "first_v": -1.0542535189427413,
+        "best_v": -0.04210520131247031,
+        "decreases": 17
+      },
+      "polyak": {
+        "first_v": -1.0542535189427413,
+        "best_v": 0.06016486552179762,
+        "decreases": 20
+      }
+    },
+    "note": "the book also states 17 and 20 decreases"
+  },
+  "models/ufl.py": {
+    "source": "UFL.ipynb",
+    "kind": "published",
+    "expected": {
+      "objective": 2538.4263,
+      "small_weak": 367.1390346646892,
+      "small_strong": 367.1390346646892,
+      "small_weak_relaxation": 207.2106011960957,
+      "small_strong_relaxation": 367.1390346646891
+    },
+    "note": "objective: saved output of the notebook (4 decimals). Small instance: enumeration of all sets of facilities, closed form of the weak relaxation and HiGHS for the strong one"
+  }
+}
